@@ -11,17 +11,17 @@ import org.soen6441.risk_game.player_management.controller.PlayerController;
  */
 public class StartupPhase implements Phase {
 
-    private final GameMapController gameMapController;
-    private final PlayerController playerController;
-    private final DisplayToUser displayToUser;
+    private final GameMapController d_gameMapController;
+    private final PlayerController d_playerController;
+    private final DisplayToUser d_displayToUser;
 
     /**
      * Constructor for StartupPhase.
      */
     public StartupPhase() {
-        this.gameMapController = new GameMapController();
-        this.playerController = new PlayerController();
-        this.displayToUser = new DisplayToUser();
+        this.d_gameMapController = new GameMapController();
+        this.d_playerController = new PlayerController();
+        this.d_displayToUser = new DisplayToUser();
     }
 
     /**
@@ -32,18 +32,18 @@ public class StartupPhase implements Phase {
     @Override
     public void handlePhase(GameSession gameSession) {
         // Display startup phase beginning message
-        displayToUser.startupPhaseBeginningMessage();
+        d_displayToUser.startupPhaseBeginningMessage();
 
         // Map management step
-        gameMapController.handleMapManagementStep(gameSession);
+        d_gameMapController.handleMapManagementStep(gameSession);
 
         // Load players step
-        playerController.loadPlayers(gameSession);
+        d_playerController.loadPlayers(gameSession);
 
         // Assign countries step
-        gameMapController.assignCountries(gameSession);
+        d_gameMapController.assignCountries(gameSession);
 
         // Display startup phase end message
-        displayToUser.startupPhaseEndMessage();
+        d_displayToUser.startupPhaseEndMessage();
     }
 }

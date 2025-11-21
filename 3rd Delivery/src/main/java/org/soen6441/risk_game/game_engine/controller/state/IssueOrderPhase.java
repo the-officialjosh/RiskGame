@@ -27,17 +27,17 @@ public class IssueOrderPhase implements Phase, Serializable {
      */
     @Override
     public void handlePhase(GameSession p_gameSession) {
-        int playersHasReinforcementCount = 0;
+        int l_playersHasReinforcementCount = 0;
 
         // Assign reinforcements step
         for (Player player : p_gameSession.getPlayers()) {
-            if (player.isReinforcementArmiesDeployed()) playersHasReinforcementCount++;
+            if (player.isReinforcementArmiesDeployed()) l_playersHasReinforcementCount++;
         }
-        if (playersHasReinforcementCount == p_gameSession.getPlayers().size())
+        if (l_playersHasReinforcementCount == p_gameSession.getPlayers().size())
             d_gameMapController.assignReinforcements(p_gameSession);
 
         // Issue order step
-        d_playerController.issueOrderPhase(p_gameSession, (playersHasReinforcementCount % p_gameSession.getPlayers().size()));
+        d_playerController.issueOrderPhase(p_gameSession, (l_playersHasReinforcementCount % p_gameSession.getPlayers().size()));
     }
 
 }

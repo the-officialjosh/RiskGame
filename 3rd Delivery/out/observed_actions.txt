@@ -1,2 +1,14 @@
 Single game mode chosen.
-loadmap europe.map
+loadmap eurasia.map
+mapeditordone
+showmap
+gameplayer -add Ahmed
+
+commit
+ganeplayer -add Irfan
+gameplayer -add Irfan
+
+assigncountries
+Countries assigned to players.
+Reinforcements assigned to players.
+showmap

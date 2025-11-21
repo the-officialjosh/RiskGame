@@ -123,23 +123,23 @@ public class GameSession implements Serializable {
     /**
      * Load game.
      *
-     * @param gameName the game name
+     * @param p_gameName the game name
      */
-    public void loadGame(String gameName) {
-        String filename = d_saveGameFolderPath + gameName + ".dat";
-        GameSession temp_gameSession = null;
+    public void loadGame(String p_gameName) {
+        String filename = d_saveGameFolderPath + p_gameName + ".dat";
+        GameSession l_temp_gameSession = null;
         try {
-            ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename));
+            ObjectInputStream l_ois = new ObjectInputStream(new FileInputStream(filename));
             try {
                 while (true) {
-                    temp_gameSession = (GameSession) ois.readObject();
+                    l_temp_gameSession = (GameSession) l_ois.readObject();
                 }
             } catch (EOFException _) {
             }
-            ois.close();
-            this.setPlayers(temp_gameSession.d_players);
-            this.setMap(temp_gameSession.d_map);
-            this.setD_diplomacyPairs(temp_gameSession.d_diplomacyPairs);
+            l_ois.close();
+            this.setPlayers(l_temp_gameSession.d_players);
+            this.setMap(l_temp_gameSession.d_map);
+            this.setD_diplomacyPairs(l_temp_gameSession.d_diplomacyPairs);
             System.out.println("File loaded.");
         } catch (IOException | ClassNotFoundException e) {
             System.out.println(e.getMessage());
@@ -152,11 +152,11 @@ public class GameSession implements Serializable {
      * @param gameName the game name
      */
     public void saveGame(String gameName) {
-        String filename = d_saveGameFolderPath + gameName + ".dat";
+        String l_filename = d_saveGameFolderPath + gameName + ".dat";
         try {
-            ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename));
-            oos.writeObject(this);
-            oos.close();
+            ObjectOutputStream l_oos = new ObjectOutputStream(new FileOutputStream(l_filename));
+            l_oos.writeObject(this);
+            l_oos.close();
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }

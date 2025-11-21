@@ -64,40 +64,40 @@ public class GameEngine {
         } while (!isGameFinished(l_gameSession, l_displayToUser));
     }
 
-    public static boolean isGameFinished(GameSession l_gameSession, DisplayToUser displayToUser){
-        Iterator<Player> listOfPlayers = l_gameSession.getPlayers().iterator();
-        while (listOfPlayers.hasNext()){
-            Player player = listOfPlayers.next();
+    public static boolean isGameFinished(GameSession l_gameSession, DisplayToUser l_displayToUser){
+        Iterator<Player> l_listOfPlayers = l_gameSession.getPlayers().iterator();
+        while (l_listOfPlayers.hasNext()){
+            Player player = l_listOfPlayers.next();
             if(player.getD_countries_owned().size() == l_gameSession.getMap().getCountries().size()){
-                GameMapController gameMapController = new GameMapController();
-                gameMapController.showMap(l_gameSession.getMap());
-                displayToUser.instructionMessage("===========Game Finished=========");
-                displayToUser.instructionMessage("Congratulations !!!"+ player.getName()+ " has conquered the whole map");
+                GameMapController l_gameMapController = new GameMapController();
+                l_gameMapController.showMap(l_gameSession.getMap());
+                l_displayToUser.instructionMessage("===========Game Finished=========");
+                l_displayToUser.instructionMessage("Congratulations !!!"+ player.getName()+ " has conquered the whole map");
                 LogEntryBuffer.getInstance().setValue("Congratulations !!!"+ player.getName()+ " has conquered the whole map");
-                displayToUser.instructionMessage("===========Game Finished=========");
+                l_displayToUser.instructionMessage("===========Game Finished=========");
                 return true;
             }
             else if(player.getD_countries_owned().isEmpty()){
-                listOfPlayers.remove();
-                displayToUser.instructionMessage(player.getName()+" looses all his owned countries and is out of game");
+                l_listOfPlayers.remove();
+                l_displayToUser.instructionMessage(player.getName()+" looses all his owned countries and is out of game");
                 LogEntryBuffer.getInstance().setValue(player.getName()+" looses all his owned countries and is out of game");
             }
         }
         return false;
     }
-    public static void startTournamentModeGame(String l_tournamentCommand) {
+    public static void startTournamentModeGame(String p_tournamentCommand) {
         // Game Phase
-        Phase phase;
+        Phase l_phase;
 
         // Configure Observer pattern for monitoring
         LogEntryBuffer.getInstance().addObserver(new LogEntryBufferObserver(outputFolder + "observed_actions.txt"));
         LogEntryBuffer.getInstance().setValue("Tournament mode chosen.");
 
         // Startup Phase for Tournament games
-        phase = new TournamentPhase(l_tournamentCommand);
+        l_phase = new TournamentPhase(p_tournamentCommand);
 
         try {
-            phase.handlePhase(new GameSession());
+            l_phase.handlePhase(new GameSession());
         } catch (Exception e) {
             System.out.print("Unexpected Error in Tournament Gameplay:\n");
             e.printStackTrace();
@@ -107,17 +107,17 @@ public class GameEngine {
 
     private static boolean loadSaveGame(GameSession p_gameSession) {
         Scanner l_scanner = UserInputScanner.getInstance().getScanner();
-        boolean isFileLoaded = false;
+        boolean l_isFileLoaded = false;
         DisplayToUser l_displayToUser = new DisplayToUser();
         l_displayToUser.instructionMessage("Do you want to load game?\nY for Yes\tN for No");
-        char opt;
+        char l_opt;
         while (true) {
-            opt = l_scanner.nextLine().charAt(0);
-            if (opt == 'N' || opt == 'n' || opt == 'Y' || opt == 'y') break;
+            l_opt = l_scanner.nextLine().charAt(0);
+            if (l_opt == 'N' || l_opt == 'n' || l_opt == 'Y' || l_opt == 'y') break;
             System.out.println("Invalid option. Please select the correct option.");
         }
 
-        if (opt == 'n' || opt == 'N') {
+        if (l_opt == 'n' || l_opt == 'N') {
             System.out.println("No game loaded.");
         } else {
             l_displayToUser.instructionMessage("Use \"loadgame <filename>\" to load game.");
@@ -134,21 +134,21 @@ public class GameEngine {
                             l_displayToUser.instructionMessage("Invalid command. Use: loadgame <filename>");
                             continue;
                         }
-                        String file = "out/saved-games/" + l_command_parts[1] + ".dat";
-                        File folder = new File(file);
+                        String l_file = "out/saved-games/" + l_command_parts[1] + ".dat";
+                        File l_folder = new File(l_file);
 
-                        if (folder.exists()) {
+                        if (l_folder.exists()) {
                             p_gameSession.loadGame(l_command_parts[1]);
-                            isFileLoaded = true;
+                            l_isFileLoaded = true;
                             break;
                         } else {
-                            l_displayToUser.instructionMessage("File not found.\nPlease enter correct file name.");
+                            l_displayToUser.instructionMessage("File not found.\nPlease enter correct l_file name.");
                         }
                     }
 
                 }
             }
         }
-        return isFileLoaded;
+        return l_isFileLoaded;
     }
 }

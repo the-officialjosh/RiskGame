@@ -10,27 +10,26 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Reads maps in Conquest format.
  */
 public class ConquestMapReader {
 
-    private final String mapFolderPath = "maps/";
-    private final DisplayToUser displayToUser = new DisplayToUser();
+    private final String d_mapFolderPath = "maps/";
+    private final DisplayToUser d_displayToUser = new DisplayToUser();
 
     /**
      * Reads a conquest format map and loads it into the game session.
      *
-     * @param gameSession The game session
-     * @param fileName    The map file name
+     * @param p_gameSession The game session
+     * @param p_fileName    The map file name
      */
-    public void readMap(GameSession gameSession, String fileName) {
-        GameMap gameMap = new GameMap(fileName, new ArrayList<>());
+    public void readMap(GameSession p_gameSession, String p_fileName) {
+        GameMap gameMap = new GameMap(p_fileName, new ArrayList<>());
         Continent.continentIdCounter = 1;
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(mapFolderPath + fileName))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(d_mapFolderPath + p_fileName))) {
             String line;
             boolean readingContinents = false;
             boolean readingTerritories = false;
@@ -77,7 +76,7 @@ public class ConquestMapReader {
             }
 
             // Now assign neighbours
-            try (BufferedReader neighbourReader = new BufferedReader(new FileReader(mapFolderPath + fileName))) {
+            try (BufferedReader neighbourReader = new BufferedReader(new FileReader(d_mapFolderPath + p_fileName))) {
                 readingTerritories = false;
                 while ((line = neighbourReader.readLine()) != null) {
                     line = line.trim();
@@ -113,12 +112,12 @@ public class ConquestMapReader {
                 }
             }
 
-            gameSession.setMap(gameMap);
-            displayToUser.instructionMessage("The Map \"" + fileName + "\" has been loaded successfully (Conquest format).");
+            p_gameSession.setMap(gameMap);
+            d_displayToUser.instructionMessage("The Map \"" + p_fileName + "\" has been loaded successfully (Conquest format).");
 
         } catch (IOException e) {
-            gameSession.setMap(gameMap);
-            displayToUser.instructionMessage("The Map \"" + fileName + "\" was not found. Loaded an empty map instead.");
+            p_gameSession.setMap(gameMap);
+            d_displayToUser.instructionMessage("The Map \"" + p_fileName + "\" was not found. Loaded an empty map instead.");
         }
     }
 }

@@ -119,11 +119,11 @@ public class TournamentPhase implements Phase {
                 l_gameSession.setPlayers(l_players);
 
                 // Detect format and load map properly
-                String mapFormat = MapFormatDetector.detectFormat(l_gameMap);
-                MapFileHandler mapFileHandler = "conquest".equals(mapFormat)
+                String l_mapFormat = MapFormatDetector.detectFormat(l_gameMap);
+                MapFileHandler l_mapFileHandler = "conquest".equals(l_mapFormat)
                         ? new ConquestMapFileAdapter()
                         : new DominationMapFileHandler();
-                mapFileHandler.loadMap(l_gameSession, l_gameMap);
+                l_mapFileHandler.loadMap(l_gameSession, l_gameMap);
 
                 // Validate map
                 if (!d_gameMapController.validateMap(l_gameSession.getMap())) {
