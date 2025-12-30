@@ -61,10 +61,10 @@ public class Continent implements Serializable {
 
     /**
      * Sets the lists of countries for the continent.
-     * @param p_territories The list of countries for the continent.
+     * @param p_countries The list of countries for the continent.
      */
-    public void setCountries(List<Country> p_territories) {
-        this.d_countries = p_territories;
+    public void setCountries(List<Country> p_countries) {
+        this.d_countries = p_countries;
     }
     /**
      * Returns the value of the continent.
@@ -84,18 +84,18 @@ public class Continent implements Serializable {
 
     /**
      * Adds a country to the continent.
-     * @param country The country to add.
+     * @param p_country The country to add.
      */
-    public void addCountry(Country country) {
-        d_countries.add(country);
+    public void addCountry(Country p_country) {
+        d_countries.add(p_country);
     }
 
     /**
      * Removes a country from the continent.
-     * @param countryName The name of the country to remove.
+     * @param p_countryName The name of the country to remove.
      */
-    public void removeCountry(String countryName) {
-        d_countries.removeIf(country -> country.getName().equals(countryName));
+    public void removeCountry(String p_countryName) {
+        d_countries.removeIf(p_country -> p_country.getName().equals(p_countryName));
     }
 
     /**

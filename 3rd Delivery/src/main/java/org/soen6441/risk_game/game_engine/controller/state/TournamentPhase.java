@@ -102,7 +102,7 @@ public class TournamentPhase implements Phase {
                 System.out.print("\n\n............................... ⚔️ Map " + l_gameMap + " - Game " + (i + 1) + " ...............................\n\n");
                 GameSession l_gameSession = new GameSession();
 
-                d_displayToUser.startupPhaseBeginningMessage();
+                d_displayToUser.d_startupPhaseBeginningMessage();
 
                 // Set computer players
                 ArrayList<Player> l_players = new ArrayList<>();
@@ -136,7 +136,7 @@ public class TournamentPhase implements Phase {
                 // Assign countries
                 d_gameMapController.assignCountries(l_gameSession);
 
-                d_displayToUser.startupPhaseEndMessage();
+                d_displayToUser.d_startupPhaseEndMessage();
 
                 // Note: Here you should run the game logic, but it is TODO in your original code.
 

@@ -15,16 +15,16 @@ public interface MapFileHandler {
     /**
      * Load a map file into the game session.
      *
-     * @param gameSession the game session
-     * @param fileName    the map file name
+     * @param p_gameSession the game session
+     * @param p_fileName    the map file name
      */
-    void loadMap(GameSession gameSession, String fileName);
+    void loadMap(GameSession p_gameSession, String p_fileName);
 
     /**
      * Save the current game map to a file.
      *
-     * @param gameMap  the game map
-     * @param fileName the map file name
+     * @param p_gameMap  the game map
+     * @param p_fileName the map file name
      */
-    void saveMap(GameMap gameMap, String fileName);
+    void saveMap(GameMap p_gameMap, String p_fileName);
 }

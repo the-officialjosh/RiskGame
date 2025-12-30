@@ -32,7 +32,7 @@ public class StartupPhase implements Phase {
     @Override
     public void handlePhase(GameSession gameSession) {
         // Display startup phase beginning message
-        d_displayToUser.startupPhaseBeginningMessage();
+        d_displayToUser.d_startupPhaseBeginningMessage();
 
         // Map management step
         d_gameMapController.handleMapManagementStep(gameSession);
@@ -44,6 +44,6 @@ public class StartupPhase implements Phase {
         d_gameMapController.assignCountries(gameSession);
 
         // Display startup phase end message
-        d_displayToUser.startupPhaseEndMessage();
+        d_displayToUser.d_startupPhaseEndMessage();
     }
 }

@@ -15,24 +15,24 @@ public class DisplayToUser implements Serializable {
     /**
      * Displays a welcome message to the user.
      */
-    public void welcomeMessage() {
-        instructionMessage("\n---- Welcome to the CODING_HOLICS SOEN6441 Risk Game ----\n");
+    public void d_welcomeMessage() {
+        d_instructionMessage("\n---- Welcome to the CODING_HOLICS SOEN6441 Risk Game ----\n");
 
     }
 
     /**
      * Displays the startup phase beginning message.
      */
-    public void startupPhaseBeginningMessage() {
-        instructionMessage("----------------- STARTUP PHASE BEGINS -----------------\n");
+    public void d_startupPhaseBeginningMessage() {
+        d_instructionMessage("----------------- STARTUP PHASE BEGINS -----------------\n");
 
     }
 
     /**
      * Displays the startup phase end message.
      */
-    public void startupPhaseEndMessage() {
-        instructionMessage("----------------- STARTUP PHASE ENDED -----------------\n");
+    public void d_startupPhaseEndMessage() {
+        d_instructionMessage("----------------- STARTUP PHASE ENDED -----------------\n");
 
     }
 
@@ -40,10 +40,10 @@ public class DisplayToUser implements Serializable {
     /**
      * Displays an instruction message.
      *
-     * @param message The message to be displayed.
+     * @param p_message The message to be displayed.
      */
-    public void instructionMessage(String message) {
-        System.out.println(message);
+    public void d_instructionMessage(String p_message) {
+        System.out.println(p_message);
     }
 
 

@@ -10,9 +10,7 @@ import org.soen6441.risk_game.monitoring.LogEntryBufferObserver;
 import org.soen6441.risk_game.player_management.model.Player;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -43,7 +41,7 @@ public class GameEngine {
         LogEntryBuffer.getInstance().addObserver(new LogEntryBufferObserver(outputFolder + "observed_actions.txt"));
         LogEntryBuffer.getInstance().setValue("Single game mode chosen.");
 
-        l_displayToUser.welcomeMessage();
+        l_displayToUser.d_welcomeMessage();
 
         if (!loadSaveGame(l_gameSession)) {
             // Startup Phase
@@ -71,15 +69,15 @@ public class GameEngine {
             if(player.getD_countries_owned().size() == l_gameSession.getMap().getCountries().size()){
                 GameMapController l_gameMapController = new GameMapController();
                 l_gameMapController.showMap(l_gameSession.getMap());
-                l_displayToUser.instructionMessage("===========Game Finished=========");
-                l_displayToUser.instructionMessage("Congratulations !!!"+ player.getName()+ " has conquered the whole map");
+                l_displayToUser.d_instructionMessage("===========Game Finished=========");
+                l_displayToUser.d_instructionMessage("Congratulations !!!"+ player.getName()+ " has conquered the whole map");
                 LogEntryBuffer.getInstance().setValue("Congratulations !!!"+ player.getName()+ " has conquered the whole map");
-                l_displayToUser.instructionMessage("===========Game Finished=========");
+                l_displayToUser.d_instructionMessage("===========Game Finished=========");
                 return true;
             }
             else if(player.getD_countries_owned().isEmpty()){
                 l_listOfPlayers.remove();
-                l_displayToUser.instructionMessage(player.getName()+" looses all his owned countries and is out of game");
+                l_displayToUser.d_instructionMessage(player.getName()+" looses all his owned countries and is out of game");
                 LogEntryBuffer.getInstance().setValue(player.getName()+" looses all his owned countries and is out of game");
             }
         }
@@ -109,7 +107,7 @@ public class GameEngine {
         Scanner l_scanner = UserInputScanner.getInstance().getScanner();
         boolean l_isFileLoaded = false;
         DisplayToUser l_displayToUser = new DisplayToUser();
-        l_displayToUser.instructionMessage("Do you want to load game?\nY for Yes\tN for No");
+        l_displayToUser.d_instructionMessage("Do you want to load game?\nY for Yes\tN for No");
         char l_opt;
         while (true) {
             l_opt = l_scanner.nextLine().charAt(0);
@@ -120,8 +118,8 @@ public class GameEngine {
         if (l_opt == 'n' || l_opt == 'N') {
             System.out.println("No game loaded.");
         } else {
-            l_displayToUser.instructionMessage("Use \"loadgame <filename>\" to load game.");
-            l_displayToUser.instructionMessage("Use \"exit\" to continue to game without loading a game.");
+            l_displayToUser.d_instructionMessage("Use \"loadgame <filename>\" to load game.");
+            l_displayToUser.d_instructionMessage("Use \"exit\" to continue to game without loading a game.");
 
             while (true) {
                 String l_command = l_scanner.nextLine().trim();
@@ -131,7 +129,7 @@ public class GameEngine {
                     String[] l_command_parts = l_command.split(" ");
                     if (l_command_parts[0].equalsIgnoreCase("loadgame")) {
                         if (l_command_parts.length != 2) {
-                            l_displayToUser.instructionMessage("Invalid command. Use: loadgame <filename>");
+                            l_displayToUser.d_instructionMessage("Invalid command. Use: loadgame <filename>");
                             continue;
                         }
                         String l_file = "out/saved-games/" + l_command_parts[1] + ".dat";
@@ -142,7 +140,7 @@ public class GameEngine {
                             l_isFileLoaded = true;
                             break;
                         } else {
-                            l_displayToUser.instructionMessage("File not found.\nPlease enter correct l_file name.");
+                            l_displayToUser.d_instructionMessage("File not found.\nPlease enter correct l_file name.");
                         }
                     }
 

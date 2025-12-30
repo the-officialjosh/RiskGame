@@ -15,15 +15,15 @@ import java.util.List;
  */
 public class DominationMapFileHandler implements MapFileHandler {
 
-    private final String mapFolderPath = "maps/";
-    private final DisplayToUser displayToUser = new DisplayToUser();
+    private final String p_mapFolderPath = "maps/";
+    private final DisplayToUser p_displayToUser = new DisplayToUser();
 
     @Override
-    public void loadMap(GameSession gameSession, String fileName) {
-        GameMap gameMap = new GameMap(fileName, new ArrayList<>());
+    public void loadMap(GameSession p_gameSession, String p_fileName) {
+        GameMap gameMap = new GameMap(p_fileName, new ArrayList<>());
         Continent.continentIdCounter = 1;
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(mapFolderPath + fileName))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(p_mapFolderPath + p_fileName))) {
             String line;
             boolean readingContinents = false;
             boolean readingCountries = false;
@@ -59,9 +59,9 @@ public class DominationMapFileHandler implements MapFileHandler {
 
                 if (readingContinents) {
                     String[] parts = line.split(" ");
-                    String continentName = parts[0];
-                    int continentValue = Integer.parseInt(parts[1]);
-                    Continent continent = new Continent(continentName, new ArrayList<>(), continentValue);
+                    String p_continentName = parts[0];
+                    int p_continentValue = Integer.parseInt(parts[1]);
+                    Continent continent = new Continent(p_continentName, new ArrayList<>(), p_continentValue);
                     gameMap.getContinents().add(continent);
                 }
 
@@ -102,30 +102,30 @@ public class DominationMapFileHandler implements MapFileHandler {
                 }
             }
 
-            gameSession.setMap(gameMap);
-            displayToUser.instructionMessage("The Map \"" + fileName + "\" has been loaded successfully (Domination format).");
+            p_gameSession.setMap(gameMap);
+            p_displayToUser.d_instructionMessage("The Map \"" + p_fileName + "\" has been loaded successfully (Domination format).");
 
         } catch (IOException e) {
-            gameSession.setMap(gameMap);
-            displayToUser.instructionMessage("The Map \"" + fileName + "\" was not found. Loaded an empty map instead.");
+            p_gameSession.setMap(gameMap);
+            p_displayToUser.d_instructionMessage("The Map \"" + p_fileName + "\" was not found. Loaded an empty map instead.");
         }
     }
 
     @Override
-    public void saveMap(GameMap gameMap, String fileName) {
-        gameMap.setD_name(fileName);
+    public void saveMap(GameMap p_gameMap, String p_fileName) {
+        p_gameMap.setD_name(p_fileName);
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(mapFolderPath + gameMap.getD_name()))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(p_mapFolderPath + p_gameMap.getD_name()))) {
             writer.write("[continents]");
             writer.newLine();
-            for (Continent continent : gameMap.getContinents()) {
+            for (Continent continent : p_gameMap.getContinents()) {
                 writer.write(continent.getName() + " " + continent.getControlValue());
                 writer.newLine();
             }
 
             writer.write("[countries]");
             writer.newLine();
-            for (Continent continent : gameMap.getContinents()) {
+            for (Continent continent : p_gameMap.getContinents()) {
                 for (Country country : continent.getCountries()) {
                     writer.write(country.getCountryId() + " " + country.getName() + " " + continent.getD_continentId());
                     writer.newLine();
@@ -134,7 +134,7 @@ public class DominationMapFileHandler implements MapFileHandler {
 
             writer.write("[borders]");
             writer.newLine();
-            for (Country country : gameMap.getCountries()) {
+            for (Country country : p_gameMap.getCountries()) {
                 writer.write(String.valueOf(country.getCountryId()));
                 for (Country neighbor : country.getAdjacentCountries()) {
                     writer.write(" " + neighbor.getCountryId());
@@ -142,7 +142,7 @@ public class DominationMapFileHandler implements MapFileHandler {
                 writer.newLine();
             }
 
-            displayToUser.instructionMessage("The Map \"" + gameMap.getD_name() + "\" was saved successfully (Domination format).");
+            p_displayToUser.d_instructionMessage("The Map \"" + p_gameMap.getD_name() + "\" was saved successfully (Domination format).");
 
         } catch (IOException e) {
             throw new RuntimeException("Error saving map: " + e.getMessage());

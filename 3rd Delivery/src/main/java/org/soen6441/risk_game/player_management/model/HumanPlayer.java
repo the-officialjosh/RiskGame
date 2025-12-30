@@ -36,9 +36,9 @@ public class HumanPlayer implements PlayerStrategy, Serializable {
     public void issueOrder() {
         Scanner l_scanner = UserInputScanner.getInstance().getScanner();
         if (d_player.getNumberOfReinforcementsArmies() <= 0) {
-            d_displayToUser.instructionMessage(d_player.getName() + " has no reinforcement left.");
+            d_displayToUser.d_instructionMessage(d_player.getName() + " has no reinforcement left.");
         }
-        d_displayToUser.instructionMessage(d_player.getName() + " you have (" + d_player.getNumberOfReinforcementsArmies() + ") reinforcement armies.");
+        d_displayToUser.d_instructionMessage(d_player.getName() + " you have (" + d_player.getNumberOfReinforcementsArmies() + ") reinforcement armies.");
         while (true) {
             String l_command = l_scanner.nextLine().trim();
 
@@ -50,65 +50,65 @@ public class HumanPlayer implements PlayerStrategy, Serializable {
             try {
                 if (l_command_parts[0].equalsIgnoreCase("savegame")) {
                     if (l_command_parts.length != 2) {
-                        d_displayToUser.instructionMessage("Invalid command. Use: savegame <filename>");
+                        d_displayToUser.d_instructionMessage("Invalid command. Use: savegame <filename>");
                         continue;
                     }
                     processSaveGameCommand(l_command_parts[1]);
                 } else if (d_player.hasReinforcementsArmies()) {
                     if (l_command_parts.length != 3 || !l_command_parts[0].equalsIgnoreCase("deploy")) {
-                        d_displayToUser.instructionMessage("Invalid command. Use: deploy <countryID> <numberOfArmies>");
+                        d_displayToUser.d_instructionMessage("Invalid command. Use: deploy <countryID> <numberOfArmies>");
                         continue;
                     }
                     processDeployCommand(l_command_parts);
                     if (d_player.isReinforcementArmiesDeployed()) {
-                        d_displayToUser.instructionMessage("✔ All armies have been deployed.");
-                        d_displayToUser.instructionMessage("\nYou can use Advance order command to move or attack countries");
+                        d_displayToUser.d_instructionMessage("✔ All armies have been deployed.");
+                        d_displayToUser.d_instructionMessage("\nYou can use Advance order command to move or attack countries");
                     } else {
-                        d_displayToUser.instructionMessage(d_player.getName() + " you have (" + d_player.getNumberOfReinforcementsArmies() + ") reinforcement armies.");
+                        d_displayToUser.d_instructionMessage(d_player.getName() + " you have (" + d_player.getNumberOfReinforcementsArmies() + ") reinforcement armies.");
                     }
                 } else if (d_player.isReinforcementArmiesDeployed()) {
                     if (l_command_parts[0].equalsIgnoreCase("Advance")) {
                         if (l_command_parts.length != 4) {
-                            d_displayToUser.instructionMessage("Invalid command. Use: Advance <fromCountryID> <toCountryID> <numberOfArmies>");
+                            d_displayToUser.d_instructionMessage("Invalid command. Use: Advance <fromCountryID> <toCountryID> <numberOfArmies>");
                             continue;
                         }
                         processAdvanceCommand(l_command_parts);
                     } else if (l_command_parts[0].equalsIgnoreCase("Airlift")) {
                         if (l_command_parts.length != 4) {
-                            d_displayToUser.instructionMessage("Invalid command. Use: Airlift <fromCountryID> <toCountryID> <numberOfArmies>");
+                            d_displayToUser.d_instructionMessage("Invalid command. Use: Airlift <fromCountryID> <toCountryID> <numberOfArmies>");
                             continue;
                         }
                         processAirliftCommand(l_command_parts);
                     } else if (l_command_parts[0].equalsIgnoreCase("Bomb")) {
                         if (l_command_parts.length != 3) {
-                            d_displayToUser.instructionMessage("Invalid command. Use: Bomb <sourceCountryID> <targetCountryID>");
+                            d_displayToUser.d_instructionMessage("Invalid command. Use: Bomb <sourceCountryID> <targetCountryID>");
                             continue;
                         }
                         processBombCommand(l_command_parts[1], l_command_parts[2]);
                     } else if (l_command_parts[0].equalsIgnoreCase("Reinforcement")) {
                         if (l_command_parts.length != 1) {
-                            d_displayToUser.instructionMessage("Invalid command. Use: Reinforcement");
+                            d_displayToUser.d_instructionMessage("Invalid command. Use: Reinforcement");
                             continue;
                         }
                         processReinforcementCommand();
                     } else if (l_command_parts[0].equalsIgnoreCase("Blockade")) {
                         if (l_command_parts.length != 2) {
-                            d_displayToUser.instructionMessage("Invalid command. Use: Blockade <targetCountryID>");
+                            d_displayToUser.d_instructionMessage("Invalid command. Use: Blockade <targetCountryID>");
                             continue;
                         }
                         processBlockadeCommand(l_command_parts[1]);
                     } else if (l_command_parts[0].equalsIgnoreCase("Diplomacy")) {
                         if (l_command_parts.length != 2) {
-                            d_displayToUser.instructionMessage("Invalid command. Use: Diplomacy <targetPlayerName>");
+                            d_displayToUser.d_instructionMessage("Invalid command. Use: Diplomacy <targetPlayerName>");
                             continue;
                         }
                         processDiplomacyCommand(l_command_parts[1]);
                     } else {
-                        d_displayToUser.instructionMessage("Invalid command. Use one of the command given above");
+                        d_displayToUser.d_instructionMessage("Invalid command. Use one of the command given above");
                     }
                 }
             } catch (NumberFormatException e) {
-                d_displayToUser.instructionMessage("Invalid number format. Please enter valid numeric values for country ID and number of armies.");
+                d_displayToUser.d_instructionMessage("Invalid number format. Please enter valid numeric values for country ID and number of armies.");
             }
         }
     }
@@ -156,12 +156,12 @@ public class HumanPlayer implements PlayerStrategy, Serializable {
         int l_numOfArmies = Integer.parseInt(l_command_parts[2]);
 
         if (!d_player.validNumberOfReinforcementArmies(l_numOfArmies)) {
-            d_displayToUser.instructionMessage("Cannot deploy more armies than available. You have " + d_player.getNumberOfReinforcementsArmies() + " armies left.");
+            d_displayToUser.d_instructionMessage("Cannot deploy more armies than available. You have " + d_player.getNumberOfReinforcementsArmies() + " armies left.");
             return;
         }
 
         if (d_player.findCountryById(d_player.getD_countries_owned(), l_countryID) == null) {
-            d_displayToUser.instructionMessage("You can only deploy armies to countries you own. Try again.");
+            d_displayToUser.d_instructionMessage("You can only deploy armies to countries you own. Try again.");
             return;
         }
 
@@ -331,11 +331,11 @@ public class HumanPlayer implements PlayerStrategy, Serializable {
         int l_numOfArmies = Integer.parseInt(l_command_parts[3]);
 
         if (d_player.findCountryById(d_player.getD_countries_owned(), l_fromCountryID) == null) {
-            d_displayToUser.instructionMessage("You can only advance armies from countries you own. Try again.");
+            d_displayToUser.d_instructionMessage("You can only advance armies from countries you own. Try again.");
             return;
         }
         if (!d_player.findCountryById(d_gameSession.getMap().getCountries(), l_fromCountryID).getAdjacentCountries().contains(d_player.findCountryById(d_gameSession.getMap().getCountries(), l_toCountryID))) {
-            d_displayToUser.instructionMessage("You can only Advance armies to adjacent countries, Try again.");
+            d_displayToUser.d_instructionMessage("You can only Advance armies to adjacent countries, Try again.");
             return;
         }
 
@@ -363,12 +363,12 @@ public class HumanPlayer implements PlayerStrategy, Serializable {
         }
 
         if (d_player.findCountryById(d_player.getD_countries_owned(), l_fromCountryID) == null) {
-            d_displayToUser.instructionMessage("You can only airlift armies from countries you own. Try again.");
+            d_displayToUser.d_instructionMessage("You can only airlift armies from countries you own. Try again.");
             return;
         }
 
         if (d_player.findCountryById(d_player.getD_countries_owned(), l_toCountryID) == null) {
-            d_displayToUser.instructionMessage("You can only airlift armies to countries you own. Try again.");
+            d_displayToUser.d_instructionMessage("You can only airlift armies to countries you own. Try again.");
             return;
         }
 

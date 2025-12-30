@@ -21,16 +21,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * The type Reinforcement test.
  */
 public class ReinforcementTest {
-    private GameMapController gameMapController;
-    private GameSession gameSession;
+    private GameMapController l_gameMapController;
+    private GameSession l_gameSession;
 
     /**
      * Sets up.
      */
     @BeforeEach
     public void setUp() {
-        gameMapController = new GameMapController();
-        gameSession = new GameSession();
+        l_gameMapController = new GameMapController();
+        l_gameSession = new GameSession();
     }
 
     /**
@@ -38,31 +38,31 @@ public class ReinforcementTest {
      */
     @Test
     public void testReinforcment() {
-        MapFileHandler mapFileHandler;
-        String mapFormat = MapFormatDetector.detectFormat("europe.map");
-        if ("conquest".equalsIgnoreCase(mapFormat)) {
-            mapFileHandler = new ConquestMapFileAdapter();
+        MapFileHandler l_mapFileHandler;
+        String l_mapFormat = MapFormatDetector.detectFormat("europe.map");
+        if ("conquest".equalsIgnoreCase(l_mapFormat)) {
+            l_mapFileHandler = new ConquestMapFileAdapter();
         } else {
-            mapFileHandler = new DominationMapFileHandler();
+            l_mapFileHandler = new DominationMapFileHandler();
         }
-        mapFileHandler.loadMap(gameSession, "europe.map");
-        List<Player> players = new ArrayList<>();
-        players.add(new Player("Player1", 0, new ArrayList<>(), gameSession));
-        players.add(new Player("Player2", 0, new ArrayList<>(), gameSession));
-        gameSession.setPlayers(players);
-        gameMapController.assignCountries(gameSession);
-        gameMapController.assignReinforcements(gameSession);
+        l_mapFileHandler.loadMap(l_gameSession, "europe.map");
+        List<Player> l_players = new ArrayList<>();
+        l_players.add(new Player("Player1", 0, new ArrayList<>(), l_gameSession));
+        l_players.add(new Player("Player2", 0, new ArrayList<>(), l_gameSession));
+        l_gameSession.setPlayers(l_players);
+        l_gameMapController.assignCountries(l_gameSession);
+        l_gameMapController.assignReinforcements(l_gameSession);
 
-        Country p1Country = gameSession.getPlayers().get(0).getD_countries_owned().getFirst();
-        String command = "Deploy " + String.valueOf(p1Country.getCountryId()) + " 3";
-        String[] commandParts = command.split(" ");
-        HumanPlayer humanPlayer = new HumanPlayer(gameSession.getPlayers().getFirst(),gameSession);
-        humanPlayer.processDeployCommand(commandParts);
-        gameSession.getPlayers().getFirst().next_order();
-        gameSession.getPlayers().getFirst().setD_cards_owned(1);
-        humanPlayer.processReinforcementCommand();
-        gameSession.getPlayers().getFirst().next_order();
+        Country l_p1Country = l_gameSession.getPlayers().get(0).getD_countries_owned().getFirst();
+        String l_command = "Deploy " + String.valueOf(l_p1Country.getCountryId()) + " 3";
+        String[] l_commandParts = l_command.split(" ");
+        HumanPlayer l_humanPlayer = new HumanPlayer(l_gameSession.getPlayers().getFirst(), l_gameSession);
+        l_humanPlayer.processDeployCommand(l_commandParts);
+        l_gameSession.getPlayers().getFirst().next_order();
+        l_gameSession.getPlayers().getFirst().setD_cards_owned(1);
+        l_humanPlayer.processReinforcementCommand();
+        l_gameSession.getPlayers().getFirst().next_order();
 
-        assertEquals(6, gameSession.getPlayers().getFirst().getNumberOfReinforcementsArmies());
+        assertEquals(6, l_gameSession.getPlayers().getFirst().getNumberOfReinforcementsArmies());
     }
 }

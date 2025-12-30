@@ -23,22 +23,22 @@ public class ConquestMapFileAdapter implements MapFileHandler {
     /**
      * Loads a conquest map.
      *
-     * @param gameSession The game session
-     * @param fileName    The map file name
+     * @param p_gameSession The game session
+     * @param p_fileName    The map file name
      */
     @Override
-    public void loadMap(GameSession gameSession, String fileName) {
-        conquestMapReader.readMap(gameSession, fileName);
+    public void loadMap(GameSession p_gameSession, String p_fileName) {
+        conquestMapReader.readMap(p_gameSession, p_fileName);
     }
 
     /**
      * Saves a conquest map.
      *
-     * @param gameMap  The game map
-     * @param fileName The map file name
+     * @param p_gameMap  The game map
+     * @param p_fileName The map file name
      */
     @Override
-    public void saveMap(GameMap gameMap, String fileName) {
-        conquestMapWriter.writeMap(gameMap, fileName);
+    public void saveMap(GameMap p_gameMap, String p_fileName) {
+        conquestMapWriter.writeMap(p_gameMap, p_fileName);
     }
 }

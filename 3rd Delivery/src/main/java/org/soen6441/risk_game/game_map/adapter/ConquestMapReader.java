@@ -113,11 +113,11 @@ public class ConquestMapReader {
             }
 
             p_gameSession.setMap(gameMap);
-            d_displayToUser.instructionMessage("The Map \"" + p_fileName + "\" has been loaded successfully (Conquest format).");
+            d_displayToUser.d_instructionMessage("The Map \"" + p_fileName + "\" has been loaded successfully (Conquest format).");
 
         } catch (IOException e) {
             p_gameSession.setMap(gameMap);
-            d_displayToUser.instructionMessage("The Map \"" + p_fileName + "\" was not found. Loaded an empty map instead.");
+            d_displayToUser.d_instructionMessage("The Map \"" + p_fileName + "\" was not found. Loaded an empty map instead.");
         }
     }
 }

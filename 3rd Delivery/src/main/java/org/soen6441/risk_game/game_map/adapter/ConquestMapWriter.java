@@ -61,7 +61,7 @@ public class ConquestMapWriter {
                 writer.newLine();
             }
 
-            displayToUser.instructionMessage("The Map \"" + gameMap.getD_name() + "\" was saved successfully (Conquest format).");
+            displayToUser.d_instructionMessage("The Map \"" + gameMap.getD_name() + "\" was saved successfully (Conquest format).");
 
         } catch (IOException e) {
             throw new RuntimeException("Error saving map: " + e.getMessage());
